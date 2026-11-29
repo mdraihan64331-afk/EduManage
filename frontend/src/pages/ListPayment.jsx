@@ -67,19 +67,21 @@ function ListPayment() {
 
     if (input) {
       filtered = filtered.filter((student) => {
-        student.student?.fullName?.String().includes(input.toLowerCase()) ||
+        return (
+          student.student?.fullName?.toLowerCase().includes(input.toLowerCase()) ||
           student.student?.studentId
             ?.toLowerCase()
             .includes(input.toLowerCase()) ||
           student.student?.rollNumber
             ?.toLowerCase()
-            .includes(input.toLowerCase());
+            .includes(input.toLowerCase())
+        );
       });
     }
 
     if (selectClass) {
       filtered = filtered.filter(
-        (student) => student.student?.className === selectClass,
+        (student) => student?.className === selectClass,
       );
     }
 
@@ -228,7 +230,7 @@ function ListPayment() {
                 type="text"
                 onChange={(e) => setInput(e.target.value)}
                 value={input}
-                placeholder="Search by name, student ID, roll or phone..."
+                placeholder="Search by name, student ID or roll..."
                 className="outline-none w-full"
               />
             </div>

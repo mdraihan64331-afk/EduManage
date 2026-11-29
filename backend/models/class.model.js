@@ -50,6 +50,11 @@ const classFeesSchema = new mongoose.Schema({
     required: true,
   },
 
+  academicYear: {
+    type: String,
+    required: true,
+  },
+
   totalClassRoom: {
     type: Number,
   },

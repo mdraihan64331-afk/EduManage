@@ -28,6 +28,7 @@ function AddTotalClassRoomAndFees() {
     "Class 10",
   ];
   const [classFees, setClassFee] = useState("");
+  const [academicYear, setAcademicYear]= useState("")
   const [totalClassRoom, setTotalClassRoom] = useState("");
   const [loading, setLoading] = useState("");
   const [err, setErr] = useState("");
@@ -39,7 +40,7 @@ function AddTotalClassRoomAndFees() {
     try {
       await axios.post(
         `${serverURL}/api/classes/add-total-class-room-and-fees`,
-        { className, fees: classFees, totalClassRoom },
+        { className, fees: classFees, academicYear, totalClassRoom },
         { withCredentials: true },
       );
 
@@ -128,6 +129,20 @@ function AddTotalClassRoomAndFees() {
               </div>
               <div className="flex flex-col gap-2">
                 <label htmlFor="">
+                  Academic Year <span className="text-red-500">*</span>
+                </label>
+                <div className="flex items-center w-40 gap-2 border border-gray-300 py-1 px-2 rounded-[8px]">
+                  <input
+                    type="text"
+                    value={academicYear}
+                    onChange={(e) => setAcademicYear(e.target.value)}
+                    placeholder="Academic year"
+                    className="outline-none w-full"
+                  />
+                </div>
+              </div>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="">
                   Total Class Room<span className="text-red-500">*</span>
                 </label>
                 <div className="flex items-center w-40 gap-2 border border-gray-300 py-1 px-2 rounded-[8px]">
@@ -158,7 +173,7 @@ function AddTotalClassRoomAndFees() {
                 disabled={loading}
               >
                 <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
-                  <IoMdAdd /> Add Class Room And Fees
+                  <IoMdAdd /> Add Class Room / Fees
                 </span>
                 <span className="absolute inset-y-0 right-0 w-0 bg-green-600 transition-all duration-500 group-hover:w-full"></span>
               </button>

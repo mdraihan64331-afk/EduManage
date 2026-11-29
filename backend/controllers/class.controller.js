@@ -58,7 +58,7 @@ export const getAllClasses = async (req, res) => {
 
 export const addTotalClassAndFees = async (req, res) => {
   try {
-    const { className, fees, totalClassRoom } = req.body;
+    const { className, fees, academicYear, totalClassRoom } = req.body;
 
     if (!className) {
       return res.status(400).json({ message: "Class name is required!" });
@@ -75,6 +75,7 @@ export const addTotalClassAndFees = async (req, res) => {
     const totalClassRoomAndFees = await classFees.create({
       className,
       fees,
+      academicYear,
       totalClassRoom,
     });
 
