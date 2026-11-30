@@ -18,7 +18,7 @@ import { setPaymentData } from "../redux/paymentSlice";
 
 function AddPayment() {
   const { studentData } = useSelector((state) => state.student);
-  const { classFeesData } = useSelector((state) => state.classFees);
+  const { feesData } = useSelector((state) => state.fees);
   const { paymentData } = useSelector((state) => state.payment);
   const [input, setInput] = useState("");
   const [student, setStudent] = useState("");
@@ -68,7 +68,7 @@ function AddPayment() {
       })
     : [];
 
-  const totalAmout = classFeesData.find((fees) => {
+  const totalAmout = feesData.find((fees) => {
     return fees.className === selectedStudent?.className;
   });
 

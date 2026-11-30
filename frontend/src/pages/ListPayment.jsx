@@ -13,7 +13,7 @@ import { MdOutlineModeEdit } from "react-icons/md";
 function ListPayment() {
   const { studentData } = useSelector((state) => state.student);
   const { paymentData } = useSelector((state) => state.payment);
-  const { classFeesData } = useSelector((state) => state.classFees);
+  const { feesData } = useSelector((state) => state.fees);
   const [selectClass, setSelectClass] = useState("");
   const className = [
     "Class 1",
@@ -33,6 +33,7 @@ function ListPayment() {
   );
   const [input, setInput] = useState("");
   const [filteredStudents, setFilteredStudents] = useState([]);
+  const [filteredFees, setFilteredFees] = useState([]);
   const [isFiltered, setIsFiltered] = useState(false);
   const displayStudents = isFiltered ? filteredStudents : paymentData;
   const now = new Date();
@@ -46,54 +47,77 @@ function ListPayment() {
     );
   }).length;
 
-  const totalFees = Array.isArray(classFeesData)
-    ? classFeesData.reduce((total, fee) => {
-        const studentCount = studentData.filter(
-          (student) => student.className === fee.className,
-        ).length;
+  const findByAcademicYear = feesData.filter(
+    (e) => e.academicYear === academicYear,
+  );
 
-        return total + studentCount * Number(fee?.fees || 0);
-      }, 0)
-    : 0;
+  const displayFees = isFiltered ? filteredFees : feesData;
 
-  const totalPaid = Array.isArray(displayStudents)
-    ? displayStudents.reduce((sum, fee) => sum + fee?.amount, 0)
-    : 0;
+  const totalFees = displayFees.reduce((sum, fee) => {
+    return sum + Number(fee?.fees || 0);
+  }, 0);
+
+  const totalPaid = displayStudents.reduce((sum, payment) => {
+    return sum + Number(payment?.amount || 0);
+  }, 0);
 
   const totalDue = totalFees - totalPaid;
 
   const handleFilter = () => {
-    let filtered = paymentData;
+    const search = input.trim().toLowerCase();
 
-    if (input) {
-      filtered = filtered.filter((student) => {
+    // Payment Filter
+    let filteredPayment = [...paymentData];
+
+    if (search) {
+      filteredPayment = filteredPayment.filter((item) => {
         return (
-          student.student?.fullName
-            ?.toLowerCase()
-            .includes(input.toLowerCase()) ||
-          student.student?.studentId
-            ?.toLowerCase()
-            .includes(input.toLowerCase()) ||
-          student.student?.rollNumber
-            ?.toLowerCase()
-            .includes(input.toLowerCase())
+          item.student?.fullName?.toLowerCase().includes(search) ||
+          item.student?.studentId?.toLowerCase().includes(search) ||
+          String(item.student?.rollNumber || "").includes(search)
         );
       });
     }
 
     if (selectClass) {
-      filtered = filtered.filter(
-        (student) => student?.className === selectClass,
+      filteredPayment = filteredPayment.filter(
+        (item) => item.className === selectClass,
       );
     }
 
     if (academicYear) {
-      filtered = filtered.filter((student) =>
-        student.academicYear.toLowerCase().includes(academicYear.toLowerCase()),
+      filteredPayment = filteredPayment.filter(
+        (item) => item.academicYear === academicYear,
       );
     }
 
-    setFilteredStudents(filtered);
+    // Fees Filter
+    let filteredFee = [...feesData];
+
+    if (search) {
+      filteredFee = filteredFee.filter((item) => {
+        return (
+          item.student?.fullName?.toLowerCase().includes(search) ||
+          item.student?.studentId?.toLowerCase().includes(search) ||
+          String(item.student?.rollNumber || "").includes(search)
+        );
+      });
+    }
+
+    if (selectClass) {
+      filteredFee = filteredFee.filter(
+        (item) => item.className === selectClass,
+      );
+    }
+
+    if (academicYear) {
+      filteredFee = filteredFee.filter(
+        (item) => item.academicYear === academicYear,
+      );
+    }
+
+    setFilteredStudents(filteredPayment);
+    setFilteredFees(filteredFee);
     setIsFiltered(true);
   };
 
