@@ -37,12 +37,12 @@ function ListStudents() {
     "Class 10",
   ];
   const [section, setSection] = useState("");
+  const sectionName = ["A", "B", "C"];
   const [input, setInput] = useState("");
   const [filteredStudents, setFilteredStudents] = useState([]);
   const [isFiltered, setIsFiltered] = useState(false);
   const [deleteStudent, setDeleteStudent] = useState(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const sectionName = ["A", "B", "C"];
   const dispatch = useDispatch();
   const { studentData = [] } = useSelector((state) => state.student);
   const displayStudents = isFiltered ? filteredStudents : studentData;

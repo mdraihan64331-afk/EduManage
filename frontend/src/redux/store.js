@@ -8,6 +8,7 @@ import resultSlice from "./resultSlice";
 import noticeSlice from "./noticeSlice";
 import performanceSlice from "./performanceSlice";
 import paymentSlice from "./paymentSlice";
+import feesSlice from "./feesSlice";
 import classRoomAndFeesSlice from "./classRoomAndFeesSlice";
 
 export const store = configureStore({
@@ -21,6 +22,7 @@ export const store = configureStore({
     notice: noticeSlice,
     performance: performanceSlice,
     payment: paymentSlice,
+    fees: feesSlice,
     classFees: classRoomAndFeesSlice,
   },
 });

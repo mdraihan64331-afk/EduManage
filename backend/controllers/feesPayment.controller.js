@@ -1,4 +1,4 @@
-import { FeesPayment } from "../models/feesPayment.model.js";
+import { Fees, FeesPayment } from "../models/feesPayment.model.js";
 
 export const addFeesPayment = async (req, res) => {
   try {
@@ -103,6 +103,72 @@ export const getPaymentById = async (req, res) => {
   } catch (error) {
     console.log("payment error: ", error);
 
+    return res.status(500).json({ message: error.message });
+  }
+};
+
+// ====================== add fees ==================
+
+export const addFees = async (req, res) => {
+  try {
+    const { student, className, academicYear, fees, date } = req.body;
+
+    if (!student) {
+      return res.status(400).json({ message: "Student are required!" });
+    }
+
+    if (!className) {
+      return res.status(400).json({ message: "Class Name are required!" });
+    }
+
+    if (!academicYear) {
+      return res.status(400).json({ message: "Academic year are required!" });
+    }
+
+    if (!fees || Number(fees) <= 0) {
+      return res
+        .status(400)
+        .json({ message: "Fees are required and add to the valid fees!" });
+    }
+
+    // Check existing fees
+    const existingFees = await Fees.findOne({
+      student,
+      className,
+      academicYear,
+    });
+
+    if (existingFees) {
+      return res.status(400).json({
+        message: "Fees already added for this academic year!",
+      });
+    }
+
+    const createFees = await Fees.create({
+      student,
+      className,
+      academicYear,
+      fees,
+      date,
+    });
+
+    return res.status(201).json(createFees);
+  } catch (error) {
+    console.log("Fees Create Error:", error);
+
+    return res.status(500).json({
+      message: "Fees creation failed!",
+      error: error.message,
+    });
+  }
+};
+
+export const getAllFees = async (req, res) => {
+  try {
+    const fees = await Fees.find().populate("student").sort({ createdAt: -1 });
+
+    return res.status(200).json(fees);
+  } catch (error) {
     return res.status(500).json({ message: error.message });
   }
 };

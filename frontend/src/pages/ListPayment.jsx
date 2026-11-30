@@ -68,7 +68,9 @@ function ListPayment() {
     if (input) {
       filtered = filtered.filter((student) => {
         return (
-          student.student?.fullName?.toLowerCase().includes(input.toLowerCase()) ||
+          student.student?.fullName
+            ?.toLowerCase()
+            .includes(input.toLowerCase()) ||
           student.student?.studentId
             ?.toLowerCase()
             .includes(input.toLowerCase()) ||
@@ -360,15 +362,15 @@ function ListPayment() {
                         {Number(e?.totalFee).toLocaleString("en-BD")}
                       </td>
 
-                      <td className="py-3 px-2">
+                      <td className="py-3 px-2 text-green-600">
                         {Number(e?.amount).toLocaleString("en-BD")}
                       </td>
 
-                      <td className="py-3 px-2">
+                      <td className="py-3 px-2 text-red-600">
                         {Number(e?.dueAmount).toLocaleString("en-BD")}
                       </td>
 
-                      <td className="py-3 px-2">
+                      <td className="py-3 px-2 w-[100px] text-[14px]">
                         {new Date(e?.paymentDate).toLocaleDateString("en-GB", {
                           day: "2-digit",
                           month: "short",
@@ -376,23 +378,8 @@ function ListPayment() {
                         })}
                       </td>
 
-                      {/* <td className="py-3 px-2">
-                      {new Date(student.admissionDate).toLocaleDateString()}
-                    </td> */}
-
                       <td className="py-3 px-2">
                         <div className="flex gap-1">
-                          <button
-                            className="p-2 rounded-[8px] bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-all cursor-pointer"
-                            // onClick={() => {
-                            //   navigate(
-                            //     `/admin-dashboard/students/student-details/${student._id}`,
-                            //   );
-                            // }}
-                          >
-                            <FaRegEye size={18} />
-                          </button>
-
                           <button
                             className="p-2 rounded-[8px] bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-all cursor-pointer"
                             // onClick={() =>

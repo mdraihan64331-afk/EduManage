@@ -51,6 +51,8 @@ import ListPayment from "./pages/ListPayment.jsx";
 import useGetPayment from "./hooks/useGetPayment.jsx";
 import AddTotalClassRoomAndFees from "./pages/AddTotalClassRoomAndFees.jsx";
 import useGetClassRoomAndFees from "./hooks/useGetClassRoomAndFees.jsx";
+import AddFees from "./pages/AddFees.jsx";
+import useGetFees from "./hooks/useGetFees.jsx";
 
 export const serverURL = "http://localhost:8000";
 function App() {
@@ -63,6 +65,7 @@ function App() {
   useGetNotice();
   useGetPerformance();
   useGetPayment();
+  useGetFees();
   useGetClassRoomAndFees();
 
   const { userData } = useSelector((state) => state.user);
@@ -286,6 +289,16 @@ function App() {
           element={
             adminData ? (
               <EditPerformance />
+            ) : (
+              <Navigate to={"/admin-dashboard/admin-signin"} />
+            )
+          }
+        />
+        <Route
+          path="/admin-dashboard/fees-payments/add-fees"
+          element={
+            adminData ? (
+              <AddFees />
             ) : (
               <Navigate to={"/admin-dashboard/admin-signin"} />
             )

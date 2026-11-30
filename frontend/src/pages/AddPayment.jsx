@@ -6,7 +6,7 @@ import { IoPersonSharp, IoWallet } from "react-icons/io5";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { IoIosSearch, IoMdAdd } from "react-icons/io";
-import { FaPlus, FaTicketAlt } from "react-icons/fa";
+import { FaTicketAlt } from "react-icons/fa";
 import { TbCurrencyTaka } from "react-icons/tb";
 import axios from "axios";
 import { serverURL } from "../App";
@@ -137,19 +137,19 @@ function AddPayment() {
   return (
     <div className="flex bg-blue-50 h-[100vh]">
       <Menu />
-      {/* fees payment add section */}
+      {/* payment add section */}
 
       <div className=" w-full ">
         {/* admin header */}
         <AdminHeader />
-        {/* add fees payment */}
+        {/* add payment */}
         <div className="p-2">
-          {/* add new fees payment */}
+          {/* add new payment */}
           <div className="flex items-center gap-4">
             <IoWallet size={40} className="text-green-700" />
             <div>
-              <h1 className="font-bold text-xl">Add New Fees & Payment</h1>
-              <p>Create a new fees & payment for students.</p>
+              <h1 className="font-bold text-xl">Add New Payment</h1>
+              <p>Create a new payment for students.</p>
             </div>
           </div>
 
@@ -347,7 +347,7 @@ function AddPayment() {
                     </div>
                     <div className="flex flex-col gap-2">
                       <label htmlFor="">
-                        Amount <span className="text-red-500">*</span>
+                        Date <span className="text-red-500">*</span>
                       </label>
                       <div className="flex items-center w-40 gap-2 border border-gray-300 py-1 px-2 rounded-[8px]">
                         <input

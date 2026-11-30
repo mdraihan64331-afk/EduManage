@@ -135,6 +135,11 @@ export const adminCatagories = [
     subMenu: [
       {
         icon: <MdPayment />,
+        subMenuName: "Add Fees",
+        path: "/admin-dashboard/fees-payments/add-fees"
+      },
+      {
+        icon: <MdPayment />,
         subMenuName: "Add Payment",
         path: "/admin-dashboard/fees-payments/add-payment"
       },
