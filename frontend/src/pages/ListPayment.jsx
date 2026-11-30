@@ -47,21 +47,30 @@ function ListPayment() {
     );
   }).length;
 
-  const findByAcademicYear = feesData.filter(
-    (e) => e.academicYear === academicYear,
+  const displayFees = feesData.filter((fee) => {
+    return (
+      fee.academicYear === academicYear &&
+      (!selectClass || fee.className === selectClass) &&
+      (!input ||
+        fee.student?.fullName?.toLowerCase().includes(input.toLowerCase()) ||
+        fee.student?.studentId?.toLowerCase().includes(input.toLowerCase()))
+    );
+  });
+
+  const totalFees = displayFees.reduce(
+    (sum, fee) => sum + Number(fee.fees || 0),
+    0,
   );
-
-  const displayFees = isFiltered ? filteredFees : feesData;
-
-  const totalFees = displayFees.reduce((sum, fee) => {
-    return sum + Number(fee?.fees || 0);
-  }, 0);
 
   const totalPaid = displayStudents.reduce((sum, payment) => {
     return sum + Number(payment?.amount || 0);
   }, 0);
 
   const totalDue = totalFees - totalPaid;
+
+  const studentByCurrentAcademicYear = displayStudents.filter(
+    (e) => e.academicYear === academicYear,
+  );
 
   const handleFilter = () => {
     const search = input.trim().toLowerCase();
@@ -334,7 +343,7 @@ function ListPayment() {
 
               {/* Student Data */}
               <tbody>
-                {displayStudents.map((e, index) => {
+                {studentByCurrentAcademicYear.map((e, index) => {
                   return (
                     <tr
                       key={e._id}
