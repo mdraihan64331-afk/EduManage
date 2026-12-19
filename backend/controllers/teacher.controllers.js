@@ -19,7 +19,8 @@ export const addTeacher = async (req, res) => {
 
     let image;
     if (req.file) {
-      image = await uploadOnCloudinary(req.file.path);
+      const uploadedImage = await uploadOnCloudinary(req.file.path);
+      image = uploadedImage?.url || "";
     }
 
     const existingTeacher = await Teacher.findOne({ email });
@@ -89,8 +90,8 @@ export const editTeacher = async (req, res) => {
     if (req.file) {
       const newImage = await uploadOnCloudinary(req.file.path);
 
-      if (newImage) {
-        image = newImage;
+      if (newImage?.url) {
+        image = newImage.url;
       }
     }
 
